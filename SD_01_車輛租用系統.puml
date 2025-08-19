@@ -1,0 +1,23 @@
+@startuml SD_01_車輛租用系統
+
+title 車輛租用系統 - 線上租車序列圖
+
+actor "租車用戶" as User
+participant "系統" as System
+participant "Account" as Account
+participant "RentalService" as RentalService
+
+User -> System: 請求線上租車
+System -> Account: RegisterAccount()
+activate Account
+Account --> System: 註冊成功
+deactivate Account
+
+System -> RentalService: ToRentalCar()
+activate RentalService
+RentalService --> System: 租車完成
+deactivate RentalService
+
+System --> User: 租車成功確認
+
+@enduml

@@ -1,0 +1,68 @@
+@startuml CD_01_車輛租用系統
+
+title Vehicle Rental System - Class Diagram
+
+class User {
+    -userId: String
+    -userName: String
+    -email: String
+    -phoneNumber: String
+    +requestOnlineRental(): void
+    +confirmRental(): void
+}
+
+class System {
+    -systemId: String
+    -systemName: String
+    +processRentalRequest(user: User): void
+    +handleRegistration(user: User): boolean
+    +handleRentalService(user: User): boolean
+    +sendConfirmation(user: User): void
+}
+
+class Account {
+    -accountId: String
+    -userId: String
+    -accountStatus: String
+    -registrationDate: Date
+    +registerAccount(): boolean
+    +validateAccount(): boolean
+    +getAccountInfo(): Account
+}
+
+class RentalService {
+    -serviceId: String
+    -serviceName: String
+    -availableCars: List<Car>
+    +toRentalCar(user: User, car: Car): boolean
+    +checkCarAvailability(): List<Car>
+    +processRental(user: User, car: Car): boolean
+    +completeRental(): boolean
+}
+
+class Car {
+    -carId: String
+    -carModel: String
+    -carBrand: String
+    -licensePlate: String
+    -isAvailable: boolean
+    -rentalPrice: double
+    +checkAvailability(): boolean
+    +reserveCar(): boolean
+    +releaseCar(): boolean
+    +getCarInfo(): Car
+}
+
+' Relationships
+User ||--o{ Account : "has"
+System ||--|| Account : "manages"
+System ||--|| RentalService : "uses"
+RentalService ||--o{ Car : "manages"
+User ||--o{ Car : "rents"
+
+' Associations with multiplicities
+User "1" -- "1..*" System : "interacts with"
+Account "1" -- "1" User : "belongs to"
+RentalService "1" -- "*" Car : "contains"
+
+@enduml
